@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pelis Chidas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>🎬 Pelis <span class="orange-text">Chidas</span></h1>
+        <div id="user-info" style="display: none;">
+            <span id="username-display"></span>
+            <button onclick="logout()" class="btn-logout">Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <div id="auth-section" class="container">
+        <div class="auth-box">
+            <h2>Acceso</h2>
+            <input type="text" id="username" placeholder="Nombre de usuario">
+            <input type="password" id="password" placeholder="Contraseña">
+            <div class="auth-buttons">
+                <button onclick="login()" class="btn-primary">Iniciar Sesión</button>
+                <button onclick="register()" class="btn-secondary">Registrarse</button>
+            </div>
+            <p id="auth-error" class="error-msg"></p>
+        </div>
+    </div>
+
+    <div id="app-section" class="container" style="display: none;">
+        
+        <div class="add-movie-box">
+            <h3>Agregar Nueva Película</h3>
+            <input type="text" id="m-name" placeholder="Título (Ej. The Matrix)">
+            <input type="number" id="m-year" placeholder="Año">
+            <input type="text" id="m-director" placeholder="Director">
+            <input type="text" id="m-actors" placeholder="Actores (separados por coma)">
+            <input type="text" id="m-image" placeholder="URL de la Portada (/img/foto.jpg o http://...)">
+            <textarea id="m-review" placeholder="Sinopsis o breve descripción..." rows="3" style="width: 90%; padding: 10px; margin: 10px 0; background-color: #2c2c2c; border: 1px solid #444; color: white; border-radius: 4px; font-family: inherit; resize: vertical;"></textarea>
+            <button onclick="addMovie()" class="btn-primary">Guardar Película</button>
+        </div>
+
+        <div class="search-box" style="margin-top: 30px; text-align: center;">
+            <input type="text" id="search-input" placeholder="🔍 Buscar película, director o actor..." onkeyup="filterMovies()" style="width: 80%; max-width: 600px; padding: 12px; border-radius: 20px; border: 1px solid var(--orange); background-color: #1a1a1a; color: white; font-size: 16px;">
+        </div>
+
+        <h3 style="margin-top: 20px;">Catálogo de Películas</h3>
+        <div id="movies-container" class="movies-grid"></div>
+        
+    </div>
+
+    <div id="movie-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div class="modal-scroll-area">
+                <div id="modal-body"></div>
+                <div class="reviews-section">
+                    <h3>Reseñas de la Comunidad</h3>
+                    <div id="reviews-list"></div>
+                    <div class="add-review">
+                        <input type="text" id="new-review" placeholder="Escribe tu reseña aquí...">
+                        <button class="btn-primary" onclick="submitReview()">Comentar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

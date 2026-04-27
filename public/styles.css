@@ -1,0 +1,366 @@
+:root {
+    --bg-color: #000000;
+    --container-bg: #1b1b1b;
+    --accent-color: #ff9900; /* El naranja clave */
+    --text-main: #ffffff;
+    --text-muted: #aaaaaa;
+    --border-color: #333333;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+header {
+    background-color: #0a0a0a; /* Ligeramente diferente al fondo para dar profundidad */
+    padding: 15px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--accent-color);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+}
+
+/* El toque mágico del logo */
+.orange-text {
+    color: #000000; /* Texto negro */
+    background-color: var(--accent-color); /* Fondo naranja */
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-left: 4px;
+}
+
+#user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--text-muted);
+}
+
+/* ==========================================
+   FORMULARIOS Y ENTRADAS (LOGIN Y AGREGAR)
+========================================== */
+.auth-box, .add-movie-box {
+    background-color: var(--container-bg);
+    padding: 30px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    max-width: 400px;
+    margin: 50px auto;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.add-movie-box {
+    max-width: 800px; /* Más ancho para el formulario de pelis */
+}
+
+h2, h3 {
+    color: var(--text-main);
+    margin-top: 0;
+}
+
+input[type="text"], 
+input[type="number"], 
+input[type="password"], 
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    background-color: #121212; /* Más oscuro que el contenedor */
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    color: var(--text-main);
+    font-size: 16px;
+    box-sizing: border-box; /* Importante para el padding */
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 5px rgba(255, 153, 0, 0.5);
+}
+
+/* ==========================================
+   BOTONES
+========================================== */
+button {
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: 0.2s ease;
+    font-size: 16px;
+    text-transform: uppercase;
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    color: #000000;
+    border: none;
+    padding: 12px 24px;
+    width: 100%;
+}
+
+.btn-primary:hover {
+    background-color: #e68a00; /* Naranja un poco más oscuro al pasar el mouse */
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--accent-color);
+    border: 2px solid var(--accent-color);
+    padding: 10px 24px;
+}
+
+.btn-secondary:hover {
+    background-color: rgba(255, 153, 0, 0.1);
+}
+
+.btn-logout {
+    background-color: #333;
+    color: var(--text-main);
+    border: none;
+    padding: 8px 15px;
+    font-size: 14px;
+}
+.btn-logout:hover { background-color: #444; }
+
+.auth-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.error-msg { color: #ff4444; font-size: 14px; }
+
+/* ==========================================
+   BUSCADOR
+========================================== */
+.search-box input[type="text"] {
+    border-radius: 30px; /* Bordes muy redondeados */
+    padding: 15px 25px;
+    border: 2px solid var(--border-color);
+    font-size: 18px;
+}
+
+.search-box input[type="text"]:focus {
+    border-color: var(--accent-color);
+}
+
+/* ==========================================
+   CATÁLOGO (GRID)
+========================================== */
+.movies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.movie-card {
+    background-color: var(--container-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.movie-card:hover {
+    transform: translateY(-5px);
+    border-color: #444;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.8);
+}
+
+.movie-img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.movie-info {
+    padding: 15px;
+}
+
+.movie-info h4 {
+    margin: 0 0 10px 0;
+    color: var(--text-main);
+    font-size: 18px;
+    /* Cortar texto si es muy largo */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.movie-info p {
+    margin: 5px 0;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.action-buttons {
+    margin-top: 15px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-delete {
+    background-color: #cc0000;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 4px;
+}
+.btn-delete:hover { background-color: #ff0000; }
+
+/* ==========================================
+   MODAL PANTALLA COMPLETA (PÁGINA DETALLE)
+========================================== */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 9999; 
+    left: 0; 
+    top: 0;
+    width: 100vw; 
+    height: 100vh; 
+    background-color: var(--bg-color); /* Negro sólido */
+    overflow-y: auto;
+}
+
+.modal-content {
+    background-color: transparent; 
+    margin: 0 auto; 
+    padding: 80px 5%; 
+    width: 100%; 
+    max-width: 1300px; 
+    color: var(--text-main); 
+    box-sizing: border-box;
+}
+
+.close { 
+    position: fixed; 
+    top: 20px; 
+    right: 40px; 
+    color: var(--accent-color); 
+    font-size: 60px; 
+    font-weight: bold; 
+    cursor: pointer; 
+    z-index: 10000;
+    line-height: 1;
+}
+.close:hover { color: white; transform: scale(1.1); }
+
+.modal-details { 
+    display: flex; 
+    gap: 60px; 
+    margin-bottom: 60px; 
+    align-items: flex-start;
+}
+
+.modal-details img { 
+    width: 100%;
+    max-width: 400px; 
+    border-radius: 8px; 
+    box-shadow: 0 10px 40px rgba(0,0,0,0.9);
+    border: 1px solid #222;
+}
+
+.modal-details div h2 { 
+    font-size: 3.5em; 
+    margin-bottom: 10px; 
+    color: var(--text-main);
+    font-weight: 800;
+}
+
+/* Pequeña línea naranja decorativa debajo del título */
+.modal-details div h2::after {
+    content: '';
+    display: block;
+    width: 100px;
+    height: 4px;
+    background-color: var(--accent-color);
+    margin-top: 10px;
+}
+
+.modal-details div p { 
+    font-size: 1.2em; 
+    line-height: 1.8; 
+    color: var(--text-muted); 
+}
+
+.modal-details strong { color: var(--text-main); }
+
+/* SECCIÓN COMENTARIOS */
+.reviews-section { 
+    border-top: 1px solid var(--border-color); 
+    padding-top: 50px; 
+    max-width: 800px; /* Centrar y acortar la sección de comentarios */
+    margin: 0 auto;
+}
+
+.review-item { 
+    background-color: var(--container-bg); 
+    padding: 20px; 
+    border-radius: 8px; 
+    margin-bottom: 20px; 
+    border: 1px solid var(--border-color);
+}
+
+.review-header { 
+    display: flex; 
+    justify-content: space-between; 
+    color: var(--accent-color); 
+    font-size: 1.1em; 
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.add-review {
+    display: flex;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.add-review input { margin: 0; flex: 1; }
+.add-review button { width: auto; padding: 0 30px; }
+
+.btn-delete-review { 
+    background: none; 
+    border: none; 
+    color: #ff4444; 
+    cursor: pointer; 
+    font-weight: bold; 
+    text-transform: none;
+    font-size: 14px;
+}
+
+/* Adaptabilidad */
+@media (max-width: 900px) {
+    .modal-details { flex-direction: column; align-items: center; text-align: center; gap: 30px; }
+    .modal-details div h2 { font-size: 2.5em; }
+    .modal-details div h2::after { margin: 10px auto; }
+    header { padding: 15px 20px; }
+}
